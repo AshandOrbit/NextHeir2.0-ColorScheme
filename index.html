@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextHeir — Digital Legacy Vaults</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Burgundy - NextHeir brand */
+            --burgundy: #722F37;
+            --burgundy-light: #8B3A44;
+            --burgundy-bright: #A64D58;
+            --burgundy-dark: #5A252C;
+            --burgundy-glow: rgba(114, 47, 55, 0.5);
+            --burgundy-dim: rgba(114, 47, 55, 0.15);
+            
+            /* Rose accent */
+            --rose: #C9A0A0;
+            --rose-light: #D4B5B5;
+            
+            /* Ecosystem colors */
+            --gold: #B8860B;
+            --gold-light: #D4AF37;
+            --gold-dark: #8B6914;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --emerald: #2E5A4C;
+            --emerald-light: #4A7C6B;
+            --stria-blue: #1E3A5F;
+            
+            /* Neutrals */
+            --champagne: #F7E7CE;
+            --cream: #FDF5E6;
+            --noir: #0A0A0A;
+            --velvet: #121212;
+            --smoke: #1E1E1E;
+            --slate: #2A2A2A;
+            --text-muted: #9A8F80;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--noir); color: var(--cream); line-height: 1.7; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.02; pointer-events: none; z-index: 1000; }
+        
+        .header { background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(18, 18, 18, 0.95) 100%); backdrop-filter: blur(20px); padding: 1rem 2rem; position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--burgundy); }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo-section { display: flex; align-items: center; gap: 0.75rem; }
+        .logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy-light) 100%); border-radius: 8px; box-shadow: 0 0 20px var(--burgundy-glow); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cream); font-size: 1rem; }
+        .branding h1 { font-family: 'Cormorant Garamond', serif; color: var(--cream); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em; }
+        .branding .subtitle { color: var(--rose); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+        .nav { display: flex; gap: 0.25rem; }
+        .nav-btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; }
+        .nav-btn:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+        .nav-btn.active { background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); color: var(--cream); box-shadow: 0 0 20px var(--burgundy-glow); }
+        
+        .hero { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10rem 2rem 6rem; position: relative; background: linear-gradient(180deg, var(--noir) 0%, var(--burgundy-dark) 50%, var(--noir) 100%); }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, var(--burgundy-glow) 0%, transparent 60%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px; background: linear-gradient(to top, var(--noir) 0%, transparent 100%); }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge { display: inline-block; padding: 0.4rem 1rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--burgundy); border-radius: 20px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.5rem; }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 300; color: var(--cream); margin-bottom: 1.5rem; line-height: 1.1; letter-spacing: 0.02em; }
+        .hero-title .rose { color: var(--rose); }
+        .hero-subtitle { font-size: 1.25rem; color: var(--champagne); max-width: 700px; margin: 0 auto 1rem; font-weight: 300; line-height: 1.8; }
+        .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--rose); margin-bottom: 2.5rem; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { padding: 0.875rem 2rem; background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); border: none; border-radius: 6px; color: var(--cream); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px var(--burgundy-glow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--burgundy-glow); }
+        .btn-secondary { padding: 0.875rem 2rem; background: transparent; border: 1px solid var(--burgundy); border-radius: 6px; color: var(--rose); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: var(--burgundy-dim); border-color: var(--burgundy-light); }
+        
+        .section { padding: 5rem 2rem; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.75rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 300; color: var(--cream); margin-bottom: 0.75rem; }
+        .section-subtitle { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+        
+        /* Philosophy */
+        .philosophy-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .philosophy-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1.5rem; }
+        .philosophy-content p { font-size: 1rem; color: var(--champagne); line-height: 1.8; margin-bottom: 1rem; }
+        .philosophy-content strong { color: var(--rose); }
+        .philosophy-quote { background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy-dark) 100%); border-left: 4px solid var(--burgundy); padding: 1.5rem; border-radius: 0 8px 8px 0; margin-top: 1.5rem; }
+        .philosophy-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--rose); margin: 0; }
+        
+        /* Journey visual */
+        .journey-visual { display: flex; flex-direction: column; gap: 1rem; }
+        .journey-stage { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border-radius: 12px; border: 1px solid var(--slate); transition: all 0.3s ease; }
+        .journey-stage:hover { border-color: var(--burgundy); }
+        .journey-stage.highlight { border-color: var(--burgundy); background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy-dark) 100%); box-shadow: 0 0 30px var(--burgundy-glow); }
+        .journey-icon { width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .journey-icon.alchemy { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); }
+        .journey-icon.nextheir { background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy-light) 100%); }
+        .journey-icon.future { background: var(--rose); }
+        .journey-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.25rem; }
+        .journey-text p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+        .journey-arrow { text-align: center; color: var(--rose); font-size: 1.5rem; padding-left: 1.5rem; }
+        
+        /* Packages */
+        .packages-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 50%, var(--burgundy-dark) 80%, var(--noir) 100%); position: relative; }
+        .packages-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center bottom, var(--burgundy-glow) 0%, transparent 60%); opacity: 0.4; }
+        .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+        .package-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; cursor: pointer; }
+        .package-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .package-card:hover { border-color: var(--burgundy); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--burgundy-glow); }
+        .package-card.featured { border-color: var(--burgundy); background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy-dark) 100%); }
+        .package-card.featured::after { content: 'Most Popular'; position: absolute; top: 1rem; right: -2rem; background: var(--burgundy); color: var(--cream); font-size: 0.65rem; padding: 0.25rem 2rem; transform: rotate(45deg); letter-spacing: 0.05em; }
+        .package-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .package-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .package-price { font-size: 1.75rem; color: var(--rose); font-weight: 600; margin-bottom: 0.25rem; }
+        .package-price span { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+        .package-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5; }
+        .package-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+        .package-features li { padding: 0.4rem 0; font-size: 0.8rem; color: var(--champagne); display: flex; align-items: flex-start; gap: 0.5rem; }
+        .package-features li::before { content: '✓'; color: var(--rose); font-weight: 600; }
+        .package-btn { width: 100%; padding: 0.75rem; background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); border: none; border-radius: 6px; color: var(--cream); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .package-btn:hover { box-shadow: 0 0 20px var(--burgundy-glow); }
+        
+        /* Entry Points */
+        .entries-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .entries-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .entry-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; cursor: pointer; }
+        .entry-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .entry-card:hover { border-color: var(--burgundy); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--burgundy-glow); }
+        .entry-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .entry-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .entry-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        
+        /* What's In a Vault */
+        .vault-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%); }
+        .vault-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .vault-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy-dark) 100%); border: 1px solid var(--burgundy); border-radius: 12px; padding: 1.75rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .vault-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%); pointer-events: none; }
+        .vault-card:hover { border-color: var(--burgundy-light); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--burgundy-glow); }
+        .vault-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+        .vault-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .vault-desc { font-size: 0.75rem; color: var(--champagne); opacity: 0.8; line-height: 1.5; }
+        
+        /* Onboarding */
+        .onboard-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .onboard-form-container { max-width: 800px; margin: 0 auto; }
+        .form-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--burgundy); border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden; }
+        .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .form-header { text-align: center; margin-bottom: 2rem; }
+        .form-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .form-header p { font-size: 0.9rem; color: var(--text-muted); }
+        
+        /* Entry selection */
+        .entry-selection { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .entry-option { padding: 1.25rem 1rem; background: rgba(0,0,0,0.2); border: 2px solid var(--slate); border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s ease; }
+        .entry-option:hover { border-color: var(--burgundy); }
+        .entry-option.selected { border-color: var(--burgundy); background: var(--burgundy-dim); }
+        .entry-option-icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .entry-option-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--cream); }
+        
+        /* Package selection */
+        .package-selection { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .package-option { padding: 1.25rem 1rem; background: rgba(0,0,0,0.2); border: 2px solid var(--slate); border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s ease; }
+        .package-option:hover { border-color: var(--burgundy); }
+        .package-option.selected { border-color: var(--burgundy); background: var(--burgundy-dim); }
+        .package-option-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .package-option-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--cream); margin-bottom: 0.25rem; }
+        .package-option-price { font-size: 0.9rem; color: var(--rose); font-weight: 600; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-size: 0.85rem; color: var(--cream); margin-bottom: 0.5rem; font-weight: 500; }
+        .form-label .required { color: var(--rose); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 0.875rem 1rem; background: var(--noir); border: 1px solid var(--slate); border-radius: 8px; color: var(--cream); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--burgundy); box-shadow: 0 0 20px var(--burgundy-glow); }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
+        
+        .form-nav { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--slate); }
+        .form-nav-back { padding: 0.75rem 1.5rem; background: transparent; border: 1px solid var(--slate); border-radius: 6px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; }
+        .form-nav-back:hover { border-color: var(--burgundy); color: var(--cream); }
+        .form-nav-next { padding: 0.75rem 2rem; background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); border: none; border-radius: 6px; color: var(--cream); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 0 20px var(--burgundy-glow); }
+        .form-nav-next:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--burgundy-glow); }
+        
+        /* Form steps */
+        .form-steps { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .form-step { width: 50px; height: 4px; background: var(--slate); border-radius: 2px; transition: all 0.3s ease; }
+        .form-step.active { background: var(--burgundy); }
+        .form-step.complete { background: var(--burgundy-light); }
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        
+        .form-success { display: none; text-align: center; padding: 3rem 2rem; }
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        .form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1rem; }
+        .form-success p { font-size: 1rem; color: var(--champagne); margin-bottom: 0.5rem; }
+        .form-success .next-steps { margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; text-align: left; }
+        .form-success .next-steps h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--rose); margin-bottom: 1rem; }
+        .form-success .next-steps ul { list-style: none; }
+        .form-success .next-steps li { padding: 0.5rem 0; font-size: 0.9rem; color: var(--cream); display: flex; align-items: center; gap: 0.75rem; }
+        .form-success .next-steps li::before { content: '→'; color: var(--rose); }
+        
+        /* Ecosystem */
+        .ecosystem-section { background: var(--noir); padding: 4rem 2rem; text-align: center; }
+        .ecosystem-badge { display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--gold-dark); border-radius: 8px; margin-bottom: 1.5rem; }
+        .ecosystem-badge-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--noir); font-size: 0.8rem; }
+        .ecosystem-badge-text { font-size: 0.8rem; color: var(--text-muted); }
+        .ecosystem-badge-text strong { color: var(--gold-light); }
+        .ecosystem-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); font-style: italic; max-width: 700px; margin: 0 auto 2rem; }
+        .ecosystem-link { color: var(--rose); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .ecosystem-link:hover { color: var(--cream); }
+        
+        .footer { background: var(--noir); padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--burgundy); position: relative; }
+        .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--burgundy-light), transparent); }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+        .footer-tagline { font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-link { font-size: 0.75rem; color: var(--rose); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.3s; }
+        .footer-link:hover { color: var(--cream); }
+        .footer-bottom { font-size: 0.7rem; color: var(--text-muted); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        @media (max-width: 1100px) { .packages-grid { grid-template-columns: repeat(2, 1fr); } .entries-grid { grid-template-columns: repeat(2, 1fr); } .entry-selection { grid-template-columns: repeat(2, 1fr); } .package-selection { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 900px) { .philosophy-grid { grid-template-columns: 1fr; } .vault-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .header-content { flex-direction: column; gap: 1rem; } .nav { flex-wrap: wrap; justify-content: center; } .packages-grid { grid-template-columns: 1fr; } .entries-grid { grid-template-columns: 1fr; } .vault-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .entry-selection { grid-template-columns: 1fr; } .package-selection { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">N</div>
+                <div class="branding">
+                    <h1>NextHeir</h1>
+                    <p class="subtitle">Digital Legacy Vaults</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="showTab('overview')">Overview</button>
+                <button class="nav-btn" onclick="showTab('packages')">Packages</button>
+                <button class="nav-btn" onclick="showTab('vault')">What's Inside</button>
+                <button class="nav-btn" onclick="showTab('onboard')" style="background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); color: var(--cream);">Create Vault</button>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Element United Ecosystem</span>
+            <h1 class="hero-title">Next<span class="rose">Heir</span></h1>
+            <p class="hero-subtitle">Digital vaults that preserve not just objects, but their stories. Full provenance. Secure transfer. Generational legacy.</p>
+            <p class="hero-tagline">"Every heirloom deserves its history."</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="showTab('onboard')">Create Your Vault</button>
+                <button class="btn-secondary" onclick="showTab('packages')">See Packages</button>
+            </div>
+        </div>
+    </section>
+    
+    <div id="overview-tab" class="tab-content active">
+        <section class="section philosophy-section">
+            <div class="container">
+                <div class="philosophy-grid">
+                    <div class="philosophy-content">
+                        <h3>The Legacy Layer</h3>
+                        <p>NextHeir is where the journey <strong>continues beyond you</strong>. Every piece that passes through Element United — verified at source, tokenized on CORE, traded on MineralTrace, transformed through Alchemy — finds its final purpose here.</p>
+                        <p>We preserve not just the object, but <strong>every step of its story</strong>. Where it came from. Who made it. Why it matters. So the next generation inherits meaning, not just metal.</p>
+                        <p>Digital vaults with ironclad security. Scheduled transfers. Video messages. The complete provenance chain, forever.</p>
+                        <div class="philosophy-quote">
+                            <p>"You're not just passing down jewelry. You're passing down proof."</p>
+                        </div>
+                    </div>
+                    <div class="journey-visual">
+                        <div class="journey-stage">
+                            <div class="journey-icon alchemy">A</div>
+                            <div class="journey-text">
+                                <h4>Transformed Object</h4>
+                                <p>From Alchemy with full provenance</p>
+                            </div>
+                        </div>
+                        <div class="journey-arrow">↓</div>
+                        <div class="journey-stage highlight">
+                            <div class="journey-icon nextheir">N</div>
+                            <div class="journey-text">
+                                <h4>NextHeir Vault</h4>
+                                <p>Preserved, documented, secured</p>
+                            </div>
+                        </div>
+                        <div class="journey-arrow">↓</div>
+                        <div class="journey-stage">
+                            <div class="journey-icon future">→</div>
+                            <div class="journey-text">
+                                <h4>Future Generations</h4>
+                                <p>Transferred with complete story</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Entry Points -->
+        <section class="section entries-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Start Your Legacy</p>
+                    <h2 class="section-title">Entry Points</h2>
+                    <p class="section-subtitle">Every legacy starts somewhere</p>
+                </div>
+                <div class="entries-grid">
+                    <div class="entry-card" onclick="showTab('onboard'); setTimeout(() => selectEntry('wedding'), 100);">
+                        <div class="entry-icon">💍</div>
+                        <h4 class="entry-title">Wedding</h4>
+                        <p class="entry-desc">Engagement rings. Wedding bands. The beginning of a family legacy.</p>
+                    </div>
+                    <div class="entry-card" onclick="showTab('onboard'); setTimeout(() => selectEntry('memorial'), 100);">
+                        <div class="entry-icon">🕯️</div>
+                        <h4 class="entry-title">Memorial</h4>
+                        <p class="entry-desc">Preserve pieces from loved ones. Keep their story alive.</p>
+                    </div>
+                    <div class="entry-card" onclick="showTab('onboard'); setTimeout(() => selectEntry('family'), 100);">
+                        <div class="entry-icon">👨‍👩‍👧‍👦</div>
+                        <h4 class="entry-title">Family</h4>
+                        <p class="entry-desc">Heirlooms passed down. New traditions started.</p>
+                    </div>
+                    <div class="entry-card" onclick="showTab('onboard'); setTimeout(() => selectEntry('collection'), 100);">
+                        <div class="entry-icon">💎</div>
+                        <h4 class="entry-title">Collection</h4>
+                        <p class="entry-desc">Curated pieces. Investment grade. Documented provenance.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Create Your Vault →</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="ecosystem-section">
+            <div class="container">
+                <div class="ecosystem-badge">
+                    <div class="ecosystem-badge-icon">EU</div>
+                    <div class="ecosystem-badge-text">Part of the <strong>Element United</strong> ecosystem</div>
+                </div>
+                <p class="ecosystem-tagline">"STRIA verifies. CORE tokenizes. MineralTrace connects. Alchemy transforms. NextHeir preserves."</p>
+                <a href="#" class="ecosystem-link">Explore the full ecosystem →</a>
+            </div>
+        </section>
+    </div>
+    
+    <div id="packages-tab" class="tab-content">
+        <section class="section packages-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Choose Your Vault</p>
+                    <h2 class="section-title">Packages</h2>
+                    <p class="section-subtitle">Every legacy needs a home</p>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card" onclick="showTab('onboard'); setTimeout(() => selectPackage('keepsake'), 100);">
+                        <div class="package-icon">📦</div>
+                        <h3 class="package-name">Keepsake</h3>
+                        <div class="package-price">$49<span>/year</span></div>
+                        <p class="package-desc">For a single precious item</p>
+                        <ul class="package-features">
+                            <li>1 item vault</li>
+                            <li>Full provenance record</li>
+                            <li>Photo documentation</li>
+                            <li>Single heir designation</li>
+                            <li>Basic transfer scheduling</li>
+                        </ul>
+                        <button class="package-btn">Select Keepsake</button>
+                    </div>
+                    <div class="package-card featured" onclick="showTab('onboard'); setTimeout(() => selectPackage('legacy'), 100);">
+                        <div class="package-icon">🏛️</div>
+                        <h3 class="package-name">Legacy</h3>
+                        <div class="package-price">$149<span>/year</span></div>
+                        <p class="package-desc">For growing collections</p>
+                        <ul class="package-features">
+                            <li>Up to 10 items</li>
+                            <li>Full provenance chain</li>
+                            <li>Photo + video documentation</li>
+                            <li>Multiple heir designations</li>
+                            <li>Video messages to heirs</li>
+                            <li>Conditional transfers</li>
+                        </ul>
+                        <button class="package-btn">Select Legacy</button>
+                    </div>
+                    <div class="package-card" onclick="showTab('onboard'); setTimeout(() => selectPackage('archive'), 100);">
+                        <div class="package-icon">📚</div>
+                        <h3 class="package-name">Archive</h3>
+                        <div class="package-price">$349<span>/year</span></div>
+                        <p class="package-desc">For serious collectors</p>
+                        <ul class="package-features">
+                            <li>Up to 50 items</li>
+                            <li>Complete provenance suite</li>
+                            <li>Professional documentation</li>
+                            <li>Complex inheritance rules</li>
+                            <li>Insurance integration</li>
+                            <li>Appraisal coordination</li>
+                        </ul>
+                        <button class="package-btn">Select Archive</button>
+                    </div>
+                    <div class="package-card" onclick="showTab('onboard'); setTimeout(() => selectPackage('estate'), 100);">
+                        <div class="package-icon">👑</div>
+                        <h3 class="package-name">Estate</h3>
+                        <div class="package-price">$999<span>/year</span></div>
+                        <p class="package-desc">For generational wealth</p>
+                        <ul class="package-features">
+                            <li>Unlimited items</li>
+                            <li>White-glove onboarding</li>
+                            <li>Legal document integration</li>
+                            <li>Multi-generational planning</li>
+                            <li>Concierge support</li>
+                            <li>Estate attorney coordination</li>
+                            <li>Priority everything</li>
+                        </ul>
+                        <button class="package-btn">Select Estate</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div id="vault-tab" class="tab-content">
+        <section class="section vault-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Inside Your Vault</p>
+                    <h2 class="section-title">What's Preserved</h2>
+                    <p class="section-subtitle">Every vault contains the complete story</p>
+                </div>
+                <div class="vault-grid">
+                    <div class="vault-card">
+                        <div class="vault-emoji">🔗</div>
+                        <h4 class="vault-name">Provenance Chain</h4>
+                        <p class="vault-desc">From mine to maker. Every step, verified on blockchain.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">📸</div>
+                        <h4 class="vault-name">Visual Documentation</h4>
+                        <p class="vault-desc">Professional photos. 360° views. Condition records.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">🎬</div>
+                        <h4 class="vault-name">Video Messages</h4>
+                        <p class="vault-desc">Record messages for heirs. Tell the story yourself.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">📜</div>
+                        <h4 class="vault-name">Certificates</h4>
+                        <p class="vault-desc">STRIA certification. Appraisals. Insurance docs.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">👥</div>
+                        <h4 class="vault-name">Heir Designations</h4>
+                        <p class="vault-desc">Who gets what. When. Under what conditions.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">📅</div>
+                        <h4 class="vault-name">Transfer Scheduling</h4>
+                        <p class="vault-desc">Time-based. Event-based. Conditional transfers.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">📝</div>
+                        <h4 class="vault-name">Personal Notes</h4>
+                        <p class="vault-desc">The stories. The memories. The meaning.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">🔐</div>
+                        <h4 class="vault-name">Security</h4>
+                        <p class="vault-desc">Encrypted. Multi-signature. Recoverable.</p>
+                    </div>
+                    <div class="vault-card">
+                        <div class="vault-emoji">⚖️</div>
+                        <h4 class="vault-name">Legal Integration</h4>
+                        <p class="vault-desc">Will coordination. Estate planning. Attorney access.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Create Your Vault →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div id="onboard-tab" class="tab-content">
+        <section class="section onboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Get Started</p>
+                    <h2 class="section-title">Create Your Vault</h2>
+                    <p class="section-subtitle">Begin preserving your legacy</p>
+                </div>
+                
+                <div class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-steps">
+                            <div class="form-step active" id="step-ind-1"></div>
+                            <div class="form-step" id="step-ind-2"></div>
+                            <div class="form-step" id="step-ind-3"></div>
+                        </div>
+                        
+                        <!-- Step 1: Entry Point -->
+                        <div id="step-1" class="step-content active">
+                            <div class="form-header">
+                                <h3>What brings you here?</h3>
+                                <p>Select your entry point</p>
+                            </div>
+                            
+                            <div class="entry-selection">
+                                <div class="entry-option" onclick="selectEntry('wedding')">
+                                    <div class="entry-option-icon">💍</div>
+                                    <div class="entry-option-title">Wedding</div>
+                                </div>
+                                <div class="entry-option" onclick="selectEntry('memorial')">
+                                    <div class="entry-option-icon">🕯️</div>
+                                    <div class="entry-option-title">Memorial</div>
+                                </div>
+                                <div class="entry-option" onclick="selectEntry('family')">
+                                    <div class="entry-option-icon">👨‍👩‍👧‍👦</div>
+                                    <div class="entry-option-title">Family</div>
+                                </div>
+                                <div class="entry-option" onclick="selectEntry('collection')">
+                                    <div class="entry-option-icon">💎</div>
+                                    <div class="entry-option-title">Collection</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-nav">
+                                <div></div>
+                                <button class="form-nav-next" onclick="nextStep(2)">Continue →</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Package -->
+                        <div id="step-2" class="step-content">
+                            <div class="form-header">
+                                <h3>Choose your package</h3>
+                                <p>Select the vault that fits your needs</p>
+                            </div>
+                            
+                            <div class="package-selection">
+                                <div class="package-option" onclick="selectPackage('keepsake')">
+                                    <div class="package-option-icon">📦</div>
+                                    <div class="package-option-name">Keepsake</div>
+                                    <div class="package-option-price">$49/yr</div>
+                                </div>
+                                <div class="package-option" onclick="selectPackage('legacy')">
+                                    <div class="package-option-icon">🏛️</div>
+                                    <div class="package-option-name">Legacy</div>
+                                    <div class="package-option-price">$149/yr</div>
+                                </div>
+                                <div class="package-option" onclick="selectPackage('archive')">
+                                    <div class="package-option-icon">📚</div>
+                                    <div class="package-option-name">Archive</div>
+                                    <div class="package-option-price">$349/yr</div>
+                                </div>
+                                <div class="package-option" onclick="selectPackage('estate')">
+                                    <div class="package-option-icon">👑</div>
+                                    <div class="package-option-name">Estate</div>
+                                    <div class="package-option-price">$999/yr</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-nav">
+                                <button class="form-nav-back" onclick="prevStep(1)">← Back</button>
+                                <button class="form-nav-next" onclick="nextStep(3)">Continue →</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Account -->
+                        <div id="step-3" class="step-content">
+                            <div class="form-header">
+                                <h3>Create your account</h3>
+                                <p>Let's set up your vault</p>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="First name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="Last name">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-input" placeholder="you@email.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tell us about your first item</label>
+                                <textarea class="form-textarea" placeholder="What piece are you looking to preserve? Any special story behind it?"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">How did you hear about NextHeir?</label>
+                                <select class="form-select">
+                                    <option value="">Select...</option>
+                                    <option value="alchemy">Through Alchemy (custom piece)</option>
+                                    <option value="twofifty">Through TwoFifty</option>
+                                    <option value="jeweler">From my jeweler</option>
+                                    <option value="search">Online search</option>
+                                    <option value="friend">Friend or family</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-nav">
+                                <button class="form-nav-back" onclick="prevStep(2)">← Back</button>
+                                <button class="form-nav-next" onclick="submitForm()">Create My Vault →</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Success -->
+                        <div id="form-success" class="form-success">
+                            <div class="form-success-icon">🏛️</div>
+                            <h3>Your Vault is Ready</h3>
+                            <p>Welcome to NextHeir.</p>
+                            <div class="next-steps">
+                                <h4>What Happens Next</h4>
+                                <ul>
+                                    <li>Check your email for login credentials</li>
+                                    <li>Complete your profile setup</li>
+                                    <li>Add your first item with photos</li>
+                                    <li>Record your first video message (optional)</li>
+                                    <li>Designate your heirs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">NextHeir</div>
+            <p class="footer-tagline">Every heirloom deserves its history.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Element United</a>
+                <a href="#" class="footer-link">STRIA</a>
+                <a href="#" class="footer-link">CORE</a>
+                <a href="#" class="footer-link">MineralTrace</a>
+                <a href="#" class="footer-link">Alchemy</a>
+            </div>
+            <p class="footer-bottom">© 2025 Element United. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        let selectedEntry = null;
+        let selectedPackage = null;
+        
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === 'Create Vault' && tab !== 'onboard') {
+                    btn.style.background = 'linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%)';
+                    btn.style.color = 'var(--cream)';
+                }
+            });
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function selectEntry(entry) {
+            selectedEntry = entry;
+            document.querySelectorAll('.entry-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.entry-option').forEach(opt => {
+                if (opt.querySelector('.entry-option-title').textContent.toLowerCase() === entry) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+        
+        function selectPackage(pkg) {
+            selectedPackage = pkg;
+            document.querySelectorAll('.package-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.package-option').forEach(opt => {
+                if (opt.querySelector('.package-option-name').textContent.toLowerCase() === pkg) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+        
+        function nextStep(step) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+            document.querySelectorAll('.form-steps .form-step').forEach((s, i) => {
+                s.classList.remove('active');
+                if (i < step - 1) s.classList.add('complete');
+                else if (i === step - 1) s.classList.add('active');
+                else s.classList.remove('complete');
+            });
+        }
+        
+        function prevStep(step) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+            document.querySelectorAll('.form-steps .form-step').forEach((s, i) => {
+                s.classList.remove('active', 'complete');
+                if (i < step - 1) s.classList.add('complete');
+                else if (i === step - 1) s.classList.add('active');
+            });
+        }
+        
+        function submitForm() {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.querySelector('.form-steps').style.display = 'none';
+            document.getElementById('form-success').classList.add('show');
+        }
+    </script>
+</body>
+</html>
